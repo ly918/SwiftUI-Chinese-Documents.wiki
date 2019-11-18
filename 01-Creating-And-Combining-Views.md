@@ -18,7 +18,7 @@
 
 > **要在Xcode中预览画布上的视图并与之交互，请确保Mac运行的是macOS Catalina 10.15。**
 
-![](https://github.com/ly918/SwiftUI-Demos/blob/master/Resource/create-new-project.gif)
+![](https://github.com/ly918/SwiftUI-Chinese-Documents/blob/master/Resource/create-new-project.gif)
 
 ## 第一步 
 
@@ -106,7 +106,7 @@ struct ContentView_Preview: PreviewProvider {
 
 构建`Lanmarks`应用程序时，可以使用任意编辑器组合：源码编辑、画布或检查器。无论使用哪种工具，代码都会保持更新。
 
-![](https://github.com/ly918/SwiftUI-Demos/blob/master/Resource/customize-text-view.gif)
+![](https://github.com/ly918/SwiftUI-Chinese-Documents/blob/master/Resource/customize-text-view.gif)
 
 # 第三节 
 
