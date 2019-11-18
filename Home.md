@@ -1,5 +1,4 @@
-# SwiftUI官方文档中文版[原文](https://developer.apple.com/documentation/swiftui)
-
+# SwiftUI
 在每个平台上声明应用程序的用户界面和行为。
 
 # 概述
