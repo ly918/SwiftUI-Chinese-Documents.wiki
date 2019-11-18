@@ -7,7 +7,7 @@ SwiftUI提供视图、控件和布局结构，用于声明应用程序的用户�
 
 创建符合视图协议的自定义视图，并使用SwiftUI视图组合它们，以使用堆栈、列表等显示文本、图像和自定义形状。将强大的修改器应用于内置视图和您自己的视图，以自定义它们的渲染和交互。在多个平台上的应用程序之间共享代码，视图和控件可适应其上下文和表示。
 
-![用SwiftUI构建应用程序概览图](https://docs-assets.developer.apple.com/published/571ca564c9/66570171-435e-422f-b0ec-9cbaec749980.png)
+![](https://docs-assets.developer.apple.com/published/571ca564c9/66570171-435e-422f-b0ec-9cbaec749980.png)
 
 您可以将SwiftUI视图与UIKit、AppKit和WatchKit框架中的对象集成，以进一步利用特定于平台的功能。您还可以在SwiftUI中自定义辅助功能支持，并将应用程序的界面本地化为不同的语言、国家或文化区域。
 
