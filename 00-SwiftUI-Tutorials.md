@@ -67,4 +67,4 @@ VStack {
 
 ![](https://docs-assets.developer.apple.com/published/ad672c64ef/d2b6f136-fe76-4c69-95dd-d3b22c3d9836.png)
 
-[下一节：01 创建并组合视图](https://github.com/ly918/SwiftUI-Demos/wiki/01-Creating-And-Combining-Views)
+[下一节：01 创建并组合视图](https://github.com/ly918/SwiftUI-Chinese-Documents/wiki/01-Creating-And-Combining-Views)
