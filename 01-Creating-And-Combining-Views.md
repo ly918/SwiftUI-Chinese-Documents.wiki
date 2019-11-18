@@ -107,3 +107,5 @@ struct ContentView_Preview: PreviewProvider {
 构建`Lanmarks`应用程序时，可以使用任意编辑器组合：源码编辑、画布或检查器。无论使用哪种工具，代码都会保持更新。
 
 ![](https://github.com/ly918/SwiftUI-Demos/blob/master/Resource/customize-text-view.gif)
+
+
