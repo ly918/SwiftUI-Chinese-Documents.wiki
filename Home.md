@@ -1,70 +1,58 @@
-# SwiftUI简介
+# SwiftUI框架[原文](https://developer.apple.com/documentation/swiftui)
 
-SwiftUI是一种更为现代的编码方式，他可以为苹果任意平台声明用户界面。以更为快捷迅速的方式创建漂亮的动态应用程序！
+在每个平台上声明应用程序的用户界面和行为。
 
-![](https://docs-assets.developer.apple.com/published/14af8a1d55/56a30421-98c5-43e0-bffd-605086591b54.png)
+# 概述
+SwiftUI提供视图、控件和布局结构，用于声明应用程序的用户界面。该框架提供了事件处理程序，用于向应用程序传递点击、手势和其他类型的输入，以及用于管理数据流的工具，这些数据流从应用程序的模型一直到用户将看到并与之交互的视图和控件。
 
-## 只需描述你的布局
+创建符合视图协议的自定义视图，并使用SwiftUI视图组合它们，以使用堆栈、列表等显示文本、图像和自定义形状。将强大的修改器应用于内置视图和您自己的视图，以自定义它们的渲染和交互。在多个平台上的应用程序之间共享代码，视图和控件可适应其上下文和表示。
 
-> 为视图的任何状态声明内容和布局。SwiftUI知道该状态何时更改，并更新视图，以匹配其呈现的状态。
+![用SwiftUI构建应用程序概览图](https://docs-assets.developer.apple.com/published/571ca564c9/66570171-435e-422f-b0ec-9cbaec749980.png)
 
-```swift
-List(landmarks) { landmark in
-   HStack {
-      Image(landmark.thumbnail)
-      Text(landmark.name)
-      Spacer()
-      
-      if landmark.isFavorite {
-         Image(systemName: "star.fill")
-            .foregroundColor(.yellow)
-      }
-   }
-}
-```
+您可以将SwiftUI视图与UIKit、AppKit和WatchKit框架中的对象集成，以进一步利用特定于平台的功能。您还可以在SwiftUI中自定义辅助功能支持，并将应用程序的界面本地化为不同的语言、国家或文化区域。
 
-![](https://docs-assets.developer.apple.com/published/ce3a0b9890/c72f088f-5be9-46ad-9245-1cf8b4c735a0.png)
+# 以下主要讲四个部分
 
-## 构建可重用组件
+## 一、纲要
 
-> 将小的、单一职责的视图组合成更大、更复杂的界面。在为苹果任意平台设计的应用程序之间共享您的自定义视图。
+[学习使用SwiftUI开发应用程序]()
 
-```swift
-struct FeatureCard: View {
-   var landmark: Landmark
-   
-   var body: some View {
-      landmark.featureImage
-         .resizable()
-         .aspectRatio(3/2, contentMode: .fit)
-         .overlay(TextOverlay(landmark))
-   }
-}
-```
+这里我们通过官方提供的一套应用程序开发实例，从实践中一步步学习如何使用SwiftUI和Xcode制作应用程序。
 
-![](https://docs-assets.developer.apple.com/published/743b153005/81e4df2d-ac30-46b8-af30-32d0c8f6934e.png)
+## 二、用户界面
 
-## 简化动画
+[视图和控件]()
 
-> 创建平滑动画就像添加一个方法调用一样简单。SwiftUI会在需要时自动计算并设置过渡动画。
+在屏幕上显示内容并处理用户交互。
 
-```swift
-VStack {
-   Badge()
-      .frame(width: 300, height: 300)
-      .animation(.easeInOut())
-   Text(name)
-      .font(.title)
-      .animation(.easeInOut())
-}
-```
 
-![](https://docs-assets.developer.apple.com/published/d5eb3eeeca/259ae6e6-f216-40d8-a0e6-a4b069bc473a.png)
+[视图布局和表示]()
 
-## 在Xcode中实时预览
+在堆栈中组合视图，动态生成视图组和列表，并定义视图表示和层次结构。
 
-> 在不运行应用程序的情况下设计、生成和测试应用程序的界面。使用交互式预览测试控件和布局。
 
-![](https://docs-assets.developer.apple.com/published/ad672c64ef/d2b6f136-fe76-4c69-95dd-d3b22c3d9836.png)
+[绘图和动画]()
 
-[下一节：创建并组合视图](https://github.com/ly918/SwiftUI-Demos/wiki/01-Creating-And-Combining-Views)
+使用颜色、形状和阴影增强视图，并自定义视图状态之间的动画过渡。
+
+
+[框架集成]()
+
+将SwiftUI视图集成到现有的应用程序中，并将AppKit、UIKit和WatchKit工具包视图和控制器嵌入到SwiftUI视图层次结构中。
+
+## 三、数据和事件
+
+[状态和数据流]()
+
+控制并响应应用程序模型中的数据流和更改。
+
+
+[手势]()
+
+定义从轻敲、单击和滑动到细粒度手势的交互。
+
+## 四、在Xcode中预览
+
+[预览]()
+
+生成自定义视图的动态交互式预览。
