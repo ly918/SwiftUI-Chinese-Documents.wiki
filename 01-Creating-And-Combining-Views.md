@@ -18,6 +18,8 @@
 
 > **要在Xcode中预览画布上的视图并与之交互，请确保Mac运行的是macOS Catalina 10.15。**
 
+![](https://github.com/ly918/SwiftUI-Demos/blob/master/Resource/create-new-project.gif)
+
 ## 第一步 
 
 打开Xcode并在Xcode的启动窗口中单击`Create a new Xcode`项目，或者选择`File>new>project`。
@@ -98,3 +100,10 @@ struct ContentView_Preview: PreviewProvider {
 
 ![](https://docs-assets.developer.apple.com/published/98970c0a9b/e3341856-c7f8-4e9a-ba36-c6c714e64bc1.png)
 
+# 第二节 自定义文本视图
+
+您可以通过更改代码，或使用检查器查看可用的内容，并帮助您编写代码，来自定义视图的显示。
+
+构建`Lanmarks`应用程序时，可以使用任意编辑器组合：源码编辑、画布或检查器。无论使用哪种工具，代码都会保持更新。
+
+![](https://github.com/ly918/SwiftUI-Demos/blob/master/Resource/customize-text-view.gif)
