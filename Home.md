@@ -15,7 +15,7 @@ SwiftUI提供视图、控件和布局结构，用于声明应用程序的用户�
 
 ## 一、纲要
 
-[学习使用SwiftUI开发应用程序]()
+[学习使用SwiftUI开发应用程序](https://github.com/ly918/SwiftUI-Demos/wiki/00-SwiftUI-Tutorials)
 
 这里我们通过官方提供的一套应用程序开发实例，从实践中一步步学习如何使用SwiftUI和Xcode制作应用程序。
 
