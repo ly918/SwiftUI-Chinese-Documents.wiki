@@ -310,9 +310,156 @@ struct LandmarkRow_Previews: PreviewProvider {
 
 ![](https://docs-assets.developer.apple.com/published/bf533dba8c/e9b0dda6-d1f3-448c-bd54-2f1df19f3f90.png)
 
+# 第三节 自定义行预览
 
+Xcode的画布自动识别并显示当前编辑器中遵守`PreviewProvider`协议的任何类型。`PreviewProvider`返回一个或多个视图，并提供配置大小和设备的选项。
 
+您可以自定义`PreviewProvider`返回的内容，以准确呈现对您最有帮助的预览。
 
+![](https://docs-assets.developer.apple.com/published/896c80574d/de4301fa-bf9c-45ac-b7f2-bbb990ccb41b.png)
 
+## 步骤1 
+
+在`LandmarkRow_Previews`中，将`landmark`参数更新为`landmarkData`数组中的第二个元素。
+
+预览立即显示第二个示例地标，而不是第一个。
+
+> LandmarkRow.swift
+
+```swift
+import SwiftUI
+
+struct LandmarkRow: View {
+    var landmark: Landmark
+
+    var body: some View {
+        HStack {
+            landmark.image
+                .resizable()
+                .frame(width: 50, height: 50)
+            Text(landmark.name)
+        }
+    }
+}
+
+struct LandmarkRow_Previews: PreviewProvider {
+    static var previews: some View {
+        LandmarkRow(landmark: landmarkData[1])
+    }
+}
+```
+
+![](https://docs-assets.developer.apple.com/published/bf533dba8c/e9b0dda6-d1f3-448c-bd54-2f1df19f3f90.png)
+
+## 步骤2
+
+使用`previewLayout(_:) `设置一个与列表中的行近似的大小。
+
+> LandmarkRow.swift
+
+```swift
+import SwiftUI
+
+struct LandmarkRow: View {
+    var landmark: Landmark
+
+    var body: some View {
+        HStack {
+            landmark.image
+                .resizable()
+                .frame(width: 50, height: 50)
+            Text(landmark.name)
+        }
+    }
+}
+
+struct LandmarkRow_Previews: PreviewProvider {
+    static var previews: some View {
+        LandmarkRow(landmark: landmarkData[1])
+            .previewLayout(.fixed(width: 300, height: 70))
+    }
+}
+```
+
+![](https://docs-assets.developer.apple.com/published/b7c4de7d0e/d3cdd53a-c3c5-4154-84fc-cbb6a3137aef.png)
+
+> 可以使用`Group`从`PreviewProvider`返回多个视图预览。
+
+## 步骤3
+
+将返回的行包装在一个`Group`中，然后再次添加第一行。
+
+`Group`是用于对视图内容进行分组的容器。Xcode将组的子视图呈现为画布中的单独预览。
+
+> LandmarkRow.swift
+
+```swift
+import SwiftUI
+
+struct LandmarkRow: View {
+    var landmark: Landmark
+
+    var body: some View {
+        HStack {
+            landmark.image
+                .resizable()
+                .frame(width: 50, height: 50)
+            Text(landmark.name)
+        }
+    }
+}
+
+struct LandmarkRow_Previews: PreviewProvider {
+    static var previews: some View {
+        Group {
+            LandmarkRow(landmark: landmarkData[0])
+                .previewLayout(.fixed(width: 300, height: 70))
+            LandmarkRow(landmark: landmarkData[1])
+                .previewLayout(.fixed(width: 300, height: 70))
+        }
+    }
+}
+```
+
+![](https://docs-assets.developer.apple.com/published/75f9d3f9d0/c90b0788-22e2-4a25-9a7f-4daaccd9e7b4.png)
+
+## 步骤4
+
+要简化代码，请将`previewLayout（:）`调用移到`Group`的外部。
+
+视图的子级视图继承视图的上下文设置，如预览配置。
+
+> LandmarkRow.swift
+
+```swift
+import SwiftUI
+
+struct LandmarkRow: View {
+    var landmark: Landmark
+
+    var body: some View {
+        HStack {
+            landmark.image
+                .resizable()
+                .frame(width: 50, height: 50)
+            Text(landmark.name)
+        }
+    }
+}
+
+struct LandmarkRow_Previews: PreviewProvider {
+    static var previews: some View {
+        Group {
+            LandmarkRow(landmark: landmarkData[0])
+            LandmarkRow(landmark: landmarkData[1])
+        }
+        .previewLayout(.fixed(width: 300, height: 70))
+    }
+}
+```
+
+![](https://docs-assets.developer.apple.com/published/75f9d3f9d0/c90b0788-22e2-4a25-9a7f-4daaccd9e7b4.png)
+
+> Tips：在`PreviewProvider`中编写的代码只会改变Xcode在画布中显示的内容。
 
 
