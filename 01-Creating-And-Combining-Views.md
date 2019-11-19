@@ -407,12 +407,584 @@ struct ContentView_Preview: PreviewProvider {
 
 ![](https://docs-assets.developer.apple.com/published/ce9ecd1d48/def68a19-fb76-4a32-9e91-e9d2e93d4067.png)
 
-
 # 第四节 
+
+创建自定义图像视图
+
+在名称和地点视图都设置好的情况下，接下来要做的是为地标添加一个图像。
+
+对自定义的图像使用遮罩、边框和阴影，和原来的方法相比，将使用很少的代码。
+
+![](https://github.com/ly918/SwiftUI-Chinese-Documents/blob/master/Resource/custom-image-view.gif)
+
+> 首先将图片添加到项目的`Assets`中。
+
+## 步骤一
+
+在项目`Resources`文件夹的中找到`turtlerock.png`，将其拖到`Assets`中。Xcode为图像创建一个新的图像集。
+
+![](https://docs-assets.developer.apple.com/published/b59f8bda45/5ffbf4a8-4cad-41be-b894-1b20b695dbb5.png)
+
+> 接下来，您将为您的自定义图像视图创建一个新的SwiftUI视图。
+
+## 步骤二
+
+选择`File > New > File`再次打开模板选择器。在`User Interface`中，单击选择`SwiftUI View`，然后单击`Next`。将文件命名为`CircleImage.swift`，然后单击`Create`。
+
+![](https://docs-assets.developer.apple.com/published/5ae76d9ef7/82edbe1a-dfb6-4b63-b672-d25f1dc9c4b0.png)
+
+> 现在您已准备好图像，以满足设计所需。
+
+### 步骤三
+
+使用`Image(:)`将`Text`视图替换为Turtle Rock的图像视图。
+
+> CircleImage.swift
+
+```swift
+import SwiftUI
+
+struct CircleImage: View {
+    var body: some View {
+        Image("turtlerock")
+    }
+}
+
+struct CircleImage_Preview: PreviewProvider {
+    static var previews: some View {
+        CircleImage()
+    }
+}
+```
+
+![](https://docs-assets.developer.apple.com/published/e66d6a0629/81eb10d4-979c-4ad8-9591-a1a29484e4da.png)
+
+## 步骤四
+
+添加`Image`的`.clipShape(Circle())`的修饰符，将图像剪裁为圆形。
+
+`Circle()`是一个可以用作遮罩的形状，或通过给`Circle()`设置`stroke`或`fill`来绘制视图。
+
+> CircleImage.swift
+
+```swift
+import SwiftUI
+
+struct CircleImage: View {
+    var body: some View {
+        Image("turtlerock")
+            .clipShape(Circle())
+    }
+}
+
+struct CircleImage_Preview: PreviewProvider {
+    static var previews: some View {
+        CircleImage()
+    }
+}
+```
+
+![](https://docs-assets.developer.apple.com/published/fcf26f272e/0d1ff4da-e88c-4e79-80ea-576cdc1ddcd7.png)
+
+## 步骤五
+
+创建另一个带有灰色`stroke`的`Circle()`，使用`.overlay()`修饰符，将其覆盖添加到图像的边框中。
+
+> CircleImage.swift
+
+```swift
+import SwiftUI
+
+struct CircleImage: View {
+    var body: some View {
+        Image("turtlerock")
+            .clipShape(Circle())
+            .overlay(
+                Circle().stroke(Color.gray, lineWidth: 4))
+    }
+}
+
+struct CircleImage_Preview: PreviewProvider {
+    static var previews: some View {
+        CircleImage()
+    }
+}
+```
+
+![](https://docs-assets.developer.apple.com/published/76e7e146cb/b20c394e-f302-4681-81c0-c655a61b2c70.png)
+
+## 步骤六
+
+接下来，添加半径为`10point`的阴影。
+
+> CircleImage.swift
+
+```swift
+import SwiftUI
+
+struct CircleImage: View {
+    var body: some View {
+        Image("turtlerock")
+            .clipShape(Circle())
+            .overlay(
+                Circle().stroke(Color.gray, lineWidth: 4))
+            .shadow(radius: 10)
+    }
+}
+
+struct CircleImage_Preview: PreviewProvider {
+    static var previews: some View {
+        CircleImage()
+    }
+}
+```
+
+![](https://docs-assets.developer.apple.com/published/16ccb5dbb4/a4904ad0-78dc-4f5f-a3f3-1e97af315746.png)
+
+## 步骤七
+
+将边框颜色修改为白色。
+
+到此，我们就完成了图像视图。
+
+> CircleImage.swift
+
+```swift
+import SwiftUI
+
+struct CircleImage: View {
+    var body: some View {
+        Image("turtlerock")
+            .clipShape(Circle())
+            .overlay(
+                Circle().stroke(Color.white, lineWidth: 4))
+            .shadow(radius: 10)
+    }
+}
+
+struct CircleImage_Preview: PreviewProvider {
+    static var previews: some View {
+        CircleImage()
+    }
+}
+```
+
+![](https://docs-assets.developer.apple.com/published/54c5e65b43/edc2cff1-dde4-4917-b58d-ed4c056907bb.png)
 
 # 第五节 
 
+## UIKit和SwiftUI配合使用
+
+现在可以创建地图视图了，您可以使用`MapKit`中的`MKMappView`类来绘制地图。
+
+要在SwiftUI中使用UIView子类，可以将另一个视图包装在遵守UIViewRepresentable协议的SwiftUI视图中。SwiftUI包含了WatchKit和AppKit视图类似的协议。
+
+![](https://docs-assets.developer.apple.com/published/16e2ea0501/b9753927-fb44-4f74-876f-31d9126cbb16.png)
+
+> 现在开始，您将创建一个新的自定义视图，该视图可以显示`MKMapView`。
+
+选择`File > New > File`，选择`iOS`平台，选择`SwiftUI View`模板，然后单击`Next`。将新文件命名为`MapView.swift`，然后单击“Create”。
+
+![](https://docs-assets.developer.apple.com/published/02f4bdb1c7/bc0f20cf-1094-4193-b827-455770bfba29.png)
+
+## 步骤二
+
+添加`import MapKit`，并让`MappView`结构遵守UIViewRepresentable协议。
+
+不要担心Xcode显示的警告；您将在接下来的几个步骤中修复它。
+
+> MapView.swift
+
+```swift
+import SwiftUI
+import MapKit
+
+struct MapView: UIViewRepresentable {
+    var body: some View {
+        Text("Hello World")
+    }
+}
+
+struct MapView_Preview: PreviewProvider {
+    static var previews: some View {
+        MapView()
+    }
+}
+```
+
+>`UIViewRepresentable`协议有两个需要实现的方法：使用`UIView(context:)`方法创建`MKMapView`，使用`updateUIView(u:context:)`方法来配置视图并响应视图的任意变化。
+
+## 步骤三
+
+用`makeUIView（context:）`方法替换body属性。
+
+> MapView.swift
+
+```swift
+import SwiftUI
+import MapKit
+
+struct MapView: UIViewRepresentable {
+    func makeUIView(context: Context) -> MKMapView {
+        MKMapView(frame: .zero)
+    }
+}
+
+struct MapView_Preview: PreviewProvider {
+    static var previews: some View {
+        MapView()
+    }
+}
+```
+
+## 步骤四
+
+创建一个`updateUIView（u:context:）`方法，将地图视图的区域设置为正确的坐标，以便将地图居中放置在`Turtle Rock`上。
+
+> MapView.swift
+
+```
+import SwiftUI
+import MapKit
+
+struct MapView: UIViewRepresentable {
+    func makeUIView(context: Context) -> MKMapView {
+        MKMapView(frame: .zero)
+    }
+
+    func updateUIView(_ view: MKMapView, context: Context) {
+        let coordinate = CLLocationCoordinate2D(
+            latitude: 34.011286, longitude: -116.166868)
+        let span = MKCoordinateSpan(latitudeDelta: 2.0, longitudeDelta: 2.0)
+        let region = MKCoordinateRegion(center: coordinate, span: span)
+        view.setRegion(region, animated: true)
+    }
+}
+
+struct MapView_Preview: PreviewProvider {
+    static var previews: some View {
+        MapView()
+    }
+}
+```
+
+> 当预览处于静态模式时，它们仅完全呈现`SwiftUI`视图。因为`MKMapView`是一个`UIView`子类，所以您需要切换到实时预览来查看地图。
+
+## 步骤五
+
+单击`Live Preview`按钮将预览切换到实时预览模式。您可能需要单击预览上方的`Try Again`或`Resume`按钮。
+
+再过一会儿，你会看到一张`Joshua Tree National Park`的地图，那里是`Turtle Rock`的故乡。
+
+![](https://docs-assets.developer.apple.com/published/4293e6539f/74b8c810-be78-4a36-a028-f4d1274fc760.png)
+
 # 第六节 
 
+## 组成详情视图
 
+现在您已经拥有了所需的所有组件——名称和位置、圆形图像以及地图。
 
+现在使用目前的工具，组合自定义视图，创建地标详情视图以达到最终设计吧。
+
+![](https://docs-assets.developer.apple.com/published/33e150bb55/973ba702-85db-4852-851f-86a94cfca002.png)
+
+## 步骤一
+
+在项目导航器中，选择`ContentView.swift`文件。
+
+> ContentView.swift
+
+```swift
+import SwiftUI
+
+struct ContentView: View {
+    var body: some View {
+        VStack(alignment: .leading) {
+            Text("Turtle Rock")
+                .font(.title)
+            HStack {
+                Text("Joshua Tree National Park")
+                    .font(.subheadline)
+                Spacer()
+                Text("California")
+                    .font(.subheadline)
+            }
+        }
+        .padding()
+    }
+}
+
+struct ContentView_Preview: PreviewProvider {
+    static var previews: some View {
+        ContentView()
+    }
+}
+```
+
+![](https://docs-assets.developer.apple.com/published/6d00865d54/ba12dff7-8adb-4eea-9e52-b92278f97a4d.png)
+
+## 步骤二
+
+将刚才的三个文本的VStack嵌入到另一个VStack中。
+
+> ContentView.swift
+
+```swift
+import SwiftUI
+
+struct ContentView: View {
+    var body: some View {
+        VStack {
+            VStack(alignment: .leading) {
+                Text("Turtle Rock")
+                    .font(.title)
+                HStack(alignment: .top) {
+                    Text("Joshua Tree National Park")
+                        .font(.subheadline)
+                    Spacer()
+                    Text("California")
+                        .font(.subheadline)
+                }
+            }
+            .padding()
+        }
+    }
+}
+
+struct ContentView_Preview: PreviewProvider {
+    static var previews: some View {
+        ContentView()
+    }
+}
+```
+
+![](https://docs-assets.developer.apple.com/published/6d00865d54/ba12dff7-8adb-4eea-9e52-b92278f97a4d.png)
+
+## 步骤三
+
+> 将自定义`MapView`添加到`Stack`顶部。使用`frame(width:height:)`设置`MapView`的大小。
+
+仅指定`height(高度)`参数时，视图会自动调整其内容的宽度。在这种情况下，`MapView`将展开以填充可用空间。
+
+## 步骤四
+
+单击`Live Preview`按钮，以在预览中查看渲染的地图。
+
+您可以在显示实时预览时继续编辑视图。
+
+> ContentView.swift
+
+```swift
+import SwiftUI
+
+struct ContentView: View {
+    var body: some View {
+        VStack {
+            MapView()
+                .frame(height: 300)
+
+            VStack(alignment: .leading) {
+                Text("Turtle Rock")
+                    .font(.title)
+                HStack(alignment: .top) {
+                    Text("Joshua Tree National Park")
+                        .font(.subheadline)
+                    Spacer()
+                    Text("California")
+                        .font(.subheadline)
+                }
+            }
+            .padding()
+        }
+    }
+}
+
+struct ContentView_Preview: PreviewProvider {
+    static var previews: some View {
+        ContentView()
+    }
+}
+```
+
+![](https://docs-assets.developer.apple.com/published/e56533ebec/2bfbf730-fcbf-4405-a121-d5fec96c1403.png)
+
+## 步骤五
+
+将`CircleImage`视图添加到`Stack`中。
+
+> ContentView.swift
+
+```swift
+import SwiftUI
+
+struct ContentView: View {
+    var body: some View {
+        VStack {
+            MapView()
+                .frame(height: 300)
+
+            CircleImage()
+
+            VStack(alignment: .leading) {
+                Text("Turtle Rock")
+                    .font(.title)
+                HStack(alignment: .top) {
+                    Text("Joshua Tree National Park")
+                        .font(.subheadline)
+                    Spacer()
+                    Text("California")
+                        .font(.subheadline)
+                }
+            }
+            .padding()
+        }
+    }
+}
+
+struct ContentView_Preview: PreviewProvider {
+    static var previews: some View {
+        ContentView()
+    }
+}
+```
+
+![](https://docs-assets.developer.apple.com/published/72a6119eb0/a798c0d8-e5ac-4e19-84a8-5e3f6b7bf4e2.png)
+
+## 步骤六
+
+若要将`CircleImage`显示在`MapView`视图的上方，请使图像垂直偏移-130个点，并从视图底部填充-130个点。
+
+这些调整通过向上移动图像为文本腾出空间。
+
+> ContentView.swift
+
+```swift
+import SwiftUI
+
+struct ContentView: View {
+    var body: some View {
+        VStack {
+            MapView()
+                .frame(height: 300)
+
+            CircleImage()
+                .offset(y: -130)
+                .padding(.bottom, -130)
+
+            VStack(alignment: .leading) {
+                Text("Turtle Rock")
+                    .font(.title)
+                HStack(alignment: .top) {
+                    Text("Joshua Tree National Park")
+                        .font(.subheadline)
+                    Spacer()
+                    Text("California")
+                        .font(.subheadline)
+                }
+            }
+            .padding()
+        }
+    }
+}
+
+struct ContentView_Preview: PreviewProvider {
+    static var previews: some View {
+        ContentView()
+    }
+}
+```
+
+![](https://docs-assets.developer.apple.com/published/b750b15fce/7a15c188-ac4d-4ac0-8aa7-acf56cd1577d.png)
+
+## 步骤七
+
+在`VStack`中底部添加一个`Spacer()`，将内容推到屏幕的顶部。
+
+> ContentView.swift
+
+```swift
+import SwiftUI
+
+struct ContentView: View {
+    var body: some View {
+        VStack {
+            MapView()
+                .frame(height: 300)
+
+            CircleImage()
+                .offset(y: -130)
+                .padding(.bottom, -130)
+
+            VStack(alignment: .leading) {
+                Text("Turtle Rock")
+                    .font(.title)
+                HStack(alignment: .top) {
+                    Text("Joshua Tree National Park")
+                        .font(.subheadline)
+                    Spacer()
+                    Text("California")
+                        .font(.subheadline)
+                }
+            }
+            .padding()
+
+            Spacer()
+        }
+    }
+}
+
+struct ContentView_Preview: PreviewProvider {
+    static var previews: some View {
+        ContentView()
+    }
+}
+```
+
+![](https://docs-assets.developer.apple.com/published/fe810749fb/346c172e-1358-49fe-bb89-31c00776eea8.png)
+
+## 步骤八
+
+最后，要允许地图内容扩展到屏幕的上边缘，请将`edgesIgnoringSafeArea（.top）`修饰符添加到地图视图中。
+
+> ContentView.swift
+
+```swift
+import SwiftUI
+
+struct ContentView: View {
+    var body: some View {
+        VStack {
+            MapView()
+                .edgesIgnoringSafeArea(.top)
+                .frame(height: 300)
+
+            CircleImage()
+                .offset(y: -130)
+                .padding(.bottom, -130)
+
+            VStack(alignment: .leading) {
+                Text("Turtle Rock")
+                    .font(.title)
+                HStack(alignment: .top) {
+                    Text("Joshua Tree National Park")
+                        .font(.subheadline)
+                    Spacer()
+                    Text("California")
+                        .font(.subheadline)
+                }
+            }
+            .padding()
+
+            Spacer()
+        }
+    }
+}
+
+struct ContentView_Preview: PreviewProvider {
+    static var previews: some View {
+        ContentView()
+    }
+}
+```
+
+![](https://docs-assets.developer.apple.com/published/3b15d468d6/66500a4f-0179-44e6-acb0-af94689d9e8e.png)
