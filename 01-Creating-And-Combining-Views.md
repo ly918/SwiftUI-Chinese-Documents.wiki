@@ -195,6 +195,219 @@ struct ContentView_Preview: PreviewProvider {
 
 # 第三节 
 
+## 使用堆栈组合视图
+
+除了在上一节中创建的标题视图之外，还将添加文本视图，以包含有关地标的详细信息，例如公园的名称和所在的州。
+
+创建SwiftUI视图时，可以在视图的`body`属性中描述其内容、布局和行为；但是，`body`属性只返回单个视图。您可以将多个视图组合并嵌入到`Stack`中，从而将视图水平、垂直或前后组合在一起。
+
+在本节中，您将使用`VStack(垂直堆栈)`组合标题信息，使用`HStack(水平堆栈)`组合公园详情信息。
+
+![](https://docs-assets.developer.apple.com/published/4a000d2c34/546a4d34-fef9-4574-a405-d16ec83ca7fe.png)
+
+> 你可以使用Xcode的结构化编辑功能在容器视图中嵌入视图，也可以打开`Inspector `或使用`help`进行其他更多有用的更改。
+
+## 步骤一
+
+按住`command`并单击`Text`视图，会看到初始值设定项的显示结构化编辑弹出窗口，然后选择`Embed in VStack`。
+
+![](https://docs-assets.developer.apple.com/published/3fe8196358/6c9430e2-d0b8-4aad-b113-4e12c698015a.png)
+
+> 接下来，通过从`组件库`中拖动`Text`视图，将`Text`视图添加到`Stack`中。
+
+通过单击Xcode窗口右上角的加号按钮（＋）打开`组件库`，然后将`Text`视图拖到`Turtle Rock`文本视图下面的位置。
+
+![](https://docs-assets.developer.apple.com/published/0039b96d97/0bf5f692-6df1-4215-9049-f24fb398769e.png)
+
+## 步骤三
+
+将`Text`视图的默认文本替换为“Joshua Tree National Park”。
+
+```swift
+import SwiftUI
+
+struct ContentView: View {
+    var body: some View {
+        VStack {
+            Text("Turtle Rock")
+                .font(.title)
+            Text("Joshua Tree National Park")
+        }
+    }
+}
+
+struct ContentView_Preview: PreviewProvider {
+    static var previews: some View {
+        ContentView()
+    }
+}
+```
+
+![](https://docs-assets.developer.apple.com/published/f9370783bb/002b2908-f82c-48f4-964b-839818f138db.png)
+
+> 自定义位置文本的样式，以满足布局需求。
+
+## 步骤四
+
+将位置的`font`设置为`subheadline `。
+
+```swift
+import SwiftUI
+
+struct ContentView: View {
+    var body: some View {
+        VStack {
+            Text("Turtle Rock")
+                .font(.title)
+            Text("Joshua Tree National Park")
+                .font(.subheadline)
+        }
+    }
+}
+
+struct ContentView_Preview: PreviewProvider {
+    static var previews: some View {
+        ContentView()
+    }
+}
+```
+
+![](https://docs-assets.developer.apple.com/published/44b8b68910/f527f142-66df-481d-83df-8efd96f7ac2e.png)
+
+## 步骤五
+
+编辑`VStack`初始值设定项，以`leading`方式对齐视图。
+
+默认情况下，`VStack`会将它们的内容按轴中心对齐，并提供上下文适当的间距。
+
+```swift 
+import SwiftUI
+
+struct ContentView: View {
+    var body: some View {
+        VStack(alignment: .leading) {
+            Text("Turtle Rock")
+                .font(.title)
+            Text("Joshua Tree National Park")
+                .font(.subheadline)
+        }
+    }
+}
+
+struct ContentView_Preview: PreviewProvider {
+    static var previews: some View {
+        ContentView()
+    }
+}
+```
+
+![](https://docs-assets.developer.apple.com/published/41b845ae3e/67237ff7-0b42-4dff-8a66-6344d1412a55.png)
+
+> 接下来，您将在位置文本的右侧添加另一个文本视图，该视图用于展示公园所在的州。
+
+## 步骤六
+
+在画布中，按住`command`并单击`Joshua Tree National Park`，然后选择`Embed In HStack`。
+
+![](https://docs-assets.developer.apple.com/published/6b3ea9a885/65583827-425a-4943-ba5f-baf14cb7f84b.png)
+
+## 步骤七
+
+在地点文本后添加新的文本视图，将默认文本更改为公园所在的州，然后将其`font`设置为`subheadline `。
+
+```swift
+struct ContentView: View {
+    var body: some View {
+        VStack(alignment: .leading) {
+            Text("Turtle Rock")
+                .font(.title)
+            HStack {
+                Text("Joshua Tree National Park")
+                    .font(.subheadline)
+                Text("California")
+                    .font(.subheadline)
+            }
+        }
+    }
+}
+
+struct ContentView_Preview: PreviewProvider {
+    static var previews: some View {
+        ContentView()
+    }
+}
+```
+
+![](https://docs-assets.developer.apple.com/published/82bf171019/c296ef3c-325b-4af4-90ad-8b4e6f92fe10.png)
+
+## 步骤八
+
+> 若想使布局自动撑开并充满设备的宽，在`HStack`中添加`Spacer`来分隔`Joshua Tree National Park`和`California`两个文本视图。
+
+`Spacer`将撑开`Stack`，以使其包含的视图充满其父视图的所有空间，而不是仅由其内容定义其大小。
+
+```swift
+import SwiftUI
+
+struct ContentView: View {
+    var body: some View {
+        VStack(alignment: .leading) {
+            Text("Turtle Rock")
+                .font(.title)
+            HStack {
+                Text("Joshua Tree National Park")
+                    .font(.subheadline)
+                Spacer()
+                Text("California")
+                    .font(.subheadline)
+            }
+        }
+    }
+}
+
+struct ContentView_Preview: PreviewProvider {
+    static var previews: some View {
+        ContentView()
+    }
+}
+```
+
+![](https://docs-assets.developer.apple.com/published/d710e469d5/d28ed82e-6b0c-478c-b19f-00ffd22be81e.png)
+
+## 步骤九
+
+最后，使用`padding()`修饰符方法给整个地标信息区域加一个边距。
+
+```swift
+import SwiftUI
+
+struct ContentView: View {
+    var body: some View {
+        VStack(alignment: .leading) {
+            Text("Turtle Rock")
+                .font(.title)
+            HStack {
+                Text("Joshua Tree National Park")
+                    .font(.subheadline)
+                Spacer()
+                Text("California")
+                    .font(.subheadline)
+            }
+        }
+        .padding()
+    }
+}
+
+struct ContentView_Preview: PreviewProvider {
+    static var previews: some View {
+        ContentView()
+    }
+}
+```
+
+![](https://docs-assets.developer.apple.com/published/ce9ecd1d48/def68a19-fb76-4a32-9e91-e9d2e93d4067.png)
+
+
 # 第四节 
 
 # 第五节 
