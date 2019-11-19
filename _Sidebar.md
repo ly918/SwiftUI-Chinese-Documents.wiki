@@ -6,6 +6,8 @@
 
 * [01-创建和组合视图](https://github.com/ly918/SwiftUI-Demos/wiki/01-Creating-And-Combining-Views)
 
+* [02-构建列表和导航](https://github.com/ly918/SwiftUI-Chinese-Documents/wiki/02-Building-Lists-and-Navigation)
+
 ## **用户界面**
 
 ## **数据与事件**
