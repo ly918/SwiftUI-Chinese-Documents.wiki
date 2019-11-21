@@ -14,3 +14,7 @@
 
 要创建徽章，首先要创建一个徽章视图，该视图使用`SwiftUI`中的矢量绘图`api`。
 
+![](https://docs-assets.developer.apple.com/published/c04d200112/1eaa6ce0-029f-467e-9d19-0852fcdadb35.png)
+
+
+
