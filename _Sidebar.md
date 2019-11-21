@@ -12,7 +12,7 @@
 
 ### **绘制与动画**
 
-* [01-绘制路径与形状](https://github.com/ly918/SwiftUI-Chinese-Documents/wiki/01-Drawing-and-Animation)
+* [01-绘制路径与形状](https://github.com/ly918/SwiftUI-Chinese-Documents/wiki/01-Drawing-Paths-and-Shapes)
 
 * [02-动画与转场](https://github.com/ly918/SwiftUI-Demos/wiki/01-Creating-And-Combining-Views)
 
