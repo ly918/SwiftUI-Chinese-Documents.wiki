@@ -18,7 +18,7 @@
 
 ### **App设计与布局**
 
-* [01-组合复杂界面](https://github.com/ly918/SwiftUI-Demos/wiki/01-Creating-And-Combining-Views)
+* [01-组合复杂界面](https://github.com/ly918/SwiftUI-Chinese-Documents/wiki/01-Composing-Complex-Interfaces)
 
 * [02-使用UI控件](https://github.com/ly918/SwiftUI-Demos/wiki/01-Creating-And-Combining-Views)
 
