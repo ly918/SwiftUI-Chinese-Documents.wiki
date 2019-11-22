@@ -14,7 +14,7 @@
 
 * [01-绘制路径与形状](https://github.com/ly918/SwiftUI-Chinese-Documents/wiki/01-Drawing-Paths-and-Shapes)
 
-* [02-动画与转场](https://github.com/ly918/SwiftUI-Demos/wiki/01-Creating-And-Combining-Views)
+* [02-动画与转场](https://github.com/ly918/SwiftUI-Chinese-Documents/wiki/02-Animating-Views-and-Transitions)
 
 ### **App设计与布局**
 
