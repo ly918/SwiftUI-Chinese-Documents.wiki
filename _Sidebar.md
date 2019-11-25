@@ -24,7 +24,7 @@
 
 ### **框架集成**
 
-* [01-与UIKit协作](https://github.com/ly918/SwiftUI-Demos/wiki/01-Creating-And-Combining-Views)
+* [01-与UIKit协作](https://github.com/ly918/SwiftUI-Chinese-Documents/wiki/01-Interfacing-with-UIKit)
 
 * [02-创作watchOS App](https://github.com/ly918/SwiftUI-Demos/wiki/01-Creating-And-Combining-Views)
 
