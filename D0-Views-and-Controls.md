@@ -113,3 +113,14 @@
 [视图修饰器 `protocol ViewModifier`]()
 
 应用于视图或其他视图的修饰器，生成原始值的不同版本。
+
+另见
+User Interface
+View Layout and Presentation
+Combine views in stacks, generate groups and lists of views dynamically, and define view presentations and hierarchy.
+
+Drawing and Animation
+Enhance your views with colors, shapes, and shadows, and customize animated transitions between view states.
+
+Framework Integration
+Integrate SwiftUI views into existing apps, and embed AppKit, UIKit, and WatchKit views and controllers into SwiftUI view hierarchies.
