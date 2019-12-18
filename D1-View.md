@@ -89,10 +89,11 @@ struct SizingInViews: View {
                 .fixedSize()
             
             /// 2.4 将视图修复为理想大小，可指定垂直或水平方向的修复。
-            Text("Hello, World4Hello, World4HelloHello, World4Hello, World4HelloHello, World4Hello, World4HelloHello, World4Hello, World4HelloHello, World4Hello, World4Hello")
-            .background(Color.yellow)
-            .border(Color.red, width: 2)
-            .fixedSize(horizontal: false, vertical: true)
+            Text("Hello, World4Hello, World4HelloHello, World4Hello, World4HelloHello")
+                .background(Color.yellow)
+                .border(Color.red, width: 2)
+                .fixedSize(horizontal: true, vertical: false)
+                .frame(width: 200, height: 200)
             
             /// 2.5 指定布局优先级 默认为0
             Text("Hello, World5")
@@ -104,3 +105,75 @@ struct SizingInViews: View {
     }
 }
 ```
+
+### 3 - Positioning a View - 定位视图
+
+#### 3.1 将视图的中心固定在其父坐标空间的指定点上。
+```swift
+func position(CGPoint) -> View
+```
+
+#### 3.2 将视图的中心固定在其父坐标空间中指定的坐标上。
+```swift
+func position(x: CGFloat, y: CGFloat) -> View
+```
+
+#### 3.3 通过给定`Size`中的`width`和`height`偏移视图。
+```swift
+func offset(CGSize) -> View
+```
+
+#### 3.4 通过指定的`x`和`y`值偏移视图。
+```swift
+func offset(x: CGFloat, y: CGFloat) -> View
+```
+
+#### 3.5 将视图延展到指定边缘的安全区域之外。
+```swift
+func edgesIgnoringSafeArea(Edge.Set) -> View
+```
+
+#### 3.6 将名称分配给此视图的坐标空间，此视图的后代可以将其引用。
+```swift
+func coordinateSpace<T>(name: T) -> View
+```
+> demo
+```swift
+struct PositioningAViews: View {
+    /// 3  - Positioning a View - 定位视图
+    var body: some View {
+        ZStack {
+            /// 3.1 将视图的中心固定在其父坐标空间的指定点上。
+            Text("Hello, World!")
+                .background(Color.red)
+                .position(CGPoint(x: 100, y: 0))
+            
+            /// 3.2 将视图的中心固定在其父坐标空间中指定的坐标上。
+            Text("Hello, World2")
+                .background(Color.green)
+                .position(x: 100, y: 30)
+            
+            /// 3.3 通过给定`Size`中的`width`和`height`偏移视图。
+            Text("Hello, World3")
+                .background(Color.red)
+                .position(x: 100, y: 60)
+                .offset(CGSize(width: 30, height: 0))
+            
+            /// 3.4 通过指定的`x`和`y`值偏移视图。
+            Text("Hello, World4")
+                .background(Color.green)
+                .position(x: 100, y: 90)
+                .offset(x: -30, y: 0)
+        
+        }
+        .edgesIgnoringSafeArea(.top)/// 3.5 将视图延展到指定边缘的安全区域之外。
+        .coordinateSpace(name: "test")/// 3.6 将名称分配给此视图的坐标空间，此视图的后代可以将其引用。
+    }
+}
+```
+
+
+
+
+
+
