@@ -30,11 +30,11 @@
 
 [Creating and Combining Views](https://github.com/ly918/SwiftUI-Chinese-Documents/wiki/01-Creating-And-Combining-Views)
 
-本教程将指导您构建地标，这是一个iOS应用程序，用于发现和共享您喜欢的地方。您将首先构建显示地标的详情视图。
+创建并组合视图：本教程将指导您构建地标，这是一个iOS应用程序，用于发现和共享您喜欢的地方。您将首先构建显示地标的详情视图。
 
 [Working with UI Controls](https://github.com/ly918/SwiftUI-Chinese-Documents/wiki/02-Working-with-UI-Controls)
 
-在地标应用程序中，用户可以创建个人简介来表达他们的个性。为了让用户能够更改他们的个人简介，您将添加一个编辑模式并设计首选项页面。
+使用UI控件：在地标应用程序中，用户可以创建个人简介来表达他们的个性。为了让用户能够更改他们的个人简介，您将添加一个编辑模式并设计首选项页面。
 
 ### 文本 Text
 
