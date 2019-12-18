@@ -1,1 +1,1 @@
-[纲要及示例教程](https://github.com/ly918/SwiftUI-Demos/wiki/00-SwiftUI-Tutorials) - [用户界面]() - [数据与事件]() - [在Xcode中预览]()
+[纲要及示例教程](https://github.com/ly918/SwiftUI-Demos/wiki/00-SwiftUI-Tutorials) - [用户界面](https://github.com/ly918/SwiftUI-Chinese-Documents/wiki/D0-Views-and-Controls) - [数据与事件]() - [在Xcode中预览]()
