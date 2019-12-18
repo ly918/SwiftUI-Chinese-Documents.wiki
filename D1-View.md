@@ -172,8 +172,73 @@ struct PositioningAViews: View {
 }
 ```
 
+### 4 - Aligning Views - 设置视图的对其方式
 
+#### 4.1 设置视图的水平对齐方式。
+```swift
+func alignmentGuide(HorizontalAlignment, computeValue: (ViewDimensions) -> CGFloat) -> View
+```
 
+#### 4.2 设置视图的垂直
+对齐方式。
+```swift
+func alignmentGuide(VerticalAlignment, computeValue: (ViewDimensions) -> CGFloat) -> View
+```
 
+#### 4.3 视图在其自身的坐标空间中的大小和对齐方式的规则。
+```swift
+struct ViewDimensions
+```
+
+#### 4.4 用于标识对齐规则的类型。
+```swift
+protocol AlignmentID
+```
+
+### 5 - Adjusting the Padding of a View - 调整视图边距
+
+#### 5.1 将视图沿所有边缘内嵌填充指定的大小。
+```swift
+func padding(CGFloat) -> View
+```
+
+#### 5.2 使用指定的`EdgeInsets`内嵌填充视图。
+```swift
+func padding(EdgeInsets) -> View
+```
+
+#### 5.3 使用指定的`Edge`集合内嵌填充指定大小。
+```swift
+func padding(Edge.Set, CGFloat?) -> View
+```
+
+#### 5.4 定义了矩形各边的内嵌距离的结构体。
+```swift
+struct EdgeInsets
+```
+
+> demo
+```swift
+struct AdjustingPaddingView: View {
+    /// 5 - Adjusting the Padding of a View - 调整视图边距
+    var body: some View {
+        ZStack {
+            
+            Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+                .background(Color.yellow)
+                .border(Color.red, width: 2)
+                .position(x: 100, y: 30)
+                .padding()
+                
+        }
+        .background(Color.gray)
+//        .padding()///  默认边距
+//        .padding(30) /// 5.1 将视图沿所有边缘内嵌填充指定的大小。
+//        .padding(EdgeInsets(top: 20, leading: 10, bottom: 60, trailing: 50)) /// 5.2 使用指定的`EdgeInsets`内嵌填充视图。
+        .padding([.leading,.trailing], 20) /// 5.3 使用指定的`Edge`集合内嵌填充指定大小。
+        
+    }
+}
+```
 
 
