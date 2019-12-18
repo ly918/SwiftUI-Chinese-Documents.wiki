@@ -24,7 +24,7 @@
 
 ### 摘要
 
-[`protocol View`]()
+[`protocol View`](https://github.com/ly918/SwiftUI-Chinese-Documents/wiki/D1-Protocol-View-Documents)
 
 视图:用来描述SwiftUI的视图类型。
 
